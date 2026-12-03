@@ -5,9 +5,10 @@ RUN apt-get update \
   && rm -rf /var/lib/apt/lists/*
 
 # Fetch the installer from its canonical source and fail if the download fails.
-RUN curl -fsSL --retry 3 --max-time 60 \
+RUN curl -fsSL --proto '=https' --proto-redir '=https' --retry 3 --max-time 60 \
     https://raw.githubusercontent.com/flisk-sh/flisk-sh.github.io/11dd63059ef7be861320d45a2f50aafeade66c9c/install.sh \
     -o /tmp/install-flisk.sh \
+  && echo '9692a2348495e02ec5a4ba35b370a9aeb90c7515cee34ad462b6164f16eb27b8  /tmp/install-flisk.sh' | sha256sum -c - \
   && sh /tmp/install-flisk.sh \
   && rm /tmp/install-flisk.sh \
   && flisk --version
